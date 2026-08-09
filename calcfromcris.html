@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        color: white;
+        background-color: inherit;
+      }
+
+      body {
+        background: rgb(0, 0, 0);
+        background: linear-gradient(90deg, rgb(11, 0, 0) 0%, rgb(49, 2, 2) 27%, rgba(2, 12, 34, 0.966) 74%, rgb(1, 6, 29) 100%);
+      }
+      header {
+        display: flex;
+        justify-content: center;
+      }
+      .calculator {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .cal-parts {
+        background: rgba(0, 0, 0, 0.433);
+        border-radius: 50px;
+        width: 380px;
+        height: 600px;
+        padding: 25px;
+        border: rgba(2, 8, 44, 0.297) solid 1px;
+        box-shadow: inset 5px 10px 50px rgb(0, 0, 0);
+      }
+
+      .cal-display {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        height: 110px;
+        width: 320px;
+        background: rgba(79, 68, 68, 0.247);
+        border-radius: 20px;
+        padding: 15px;
+        margin-top: 15px;
+        box-shadow: inset 3px 3px 15px #000000;
+      }
+
+      #previous {
+        height: 30px;
+        background: none;
+        font-size: 20px;
+      }
+      #current {
+        font-size: 42px;
+        background: none;
+        word-wrap: break-word;
+        word-break: break-all;
+      }
+      .cal-numbers {
+        background: rgba(79, 68, 68, 0);
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        justify-content: center;
+        row-gap: 10px;
+        column-gap: 10px;
+        margin-top: 35px;
+        background-color: none;
+      }
+      .keys {
+        background-color: none;
+        font-size: 40px;
+        padding: 10px;
+        border-radius: 25px;
+        border-color: none;
+        cursor: pointer;
+        border: 1px solid blue;
+        color: rgb(118, 87, 87);
+        box-shadow: inset 3px 3px 1px #00f2ff;
+      }
+      .side1 {
+        border: 1px solid rgb(255, 55, 0);
+        color: rgb(118, 87, 87);
+        box-shadow: inset 3px 3px 1px #ff1e00;
+      }
+
+      .keys:hover {
+        background-color: rgb(2, 152, 139);
+        color: black;
+        box-shadow: inset 3px 3px 16px rgb(0, 0, 0);
+      }
+      .side1:hover {
+        background-color: rgb(103, 29, 29);
+        border: 1px solid rgba(0, 0, 0, 0.752);
+        color: rgb(0, 0, 0);
+        box-shadow: inset 3px 3px 16px rgb(0, 0, 0);
+      }
+      .cal-numbers button:nth-child(1):hover {
+        background-color: rgb(183, 2, 2);
+        color: black;
+        border: rgb(255, 55, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(2):hover {
+        background-color: rgb(183, 2, 2);
+        color: black;
+        border: rgb(59, 0, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(3):hover {
+        background-color: rgb(2, 156, 183);
+        color: black;
+        border: rgb(169, 97, 3) solid 1px;
+      }
+      .cal-numbers button:nth-child(3) {
+        grid-column: 3 / span 2;
+      }
+      .cal-numbers button:nth-child(4):hover {
+        background-color: rgb(183, 54, 2);
+        color: black;
+        border: rgb(88, 53, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(4):hover {
+        background-color: rgb(183, 54, 2);
+        color: black;
+        border: rgb(88, 53, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(8):hover {
+        background-color: rgb(183, 54, 2);
+        color: black;
+        border: rgb(88, 53, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(12):hover {
+        background-color: rgb(183, 54, 2);
+        color: black;
+        border: rgb(88, 53, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(16):hover {
+        background-color: rgb(183, 54, 2);
+        color: black;
+        border: rgb(88, 53, 0) solid 1px;
+      }
+      .cal-numbers button:nth-child(17):hover {
+        background-color: rgb(183, 54, 2);
+        color: black;
+        border: rgb(88, 53, 0) solid 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="calculator">
+      <div class="cal-parts">
+        <div class="cal-display">
+          <div id="previous"></div>
+          <div id="current"></div>
+        </div>
+
+        <div class="cal-numbers">
+          <button data-special class="keys side1">&larr;</button>
+          <button data-special class="keys side1">C</button>
+          <button data-special class="keys">CE</button>
+          <button data-operator class="keys side1">-</button>
+          <button data-number class="keys side1">1</button>
+          <button data-number class="keys">2</button>
+          <button data-number class="keys">3</button>
+          <button data-operator class="keys side1">+</button>
+          <button data-number class="keys side1">4</button>
+          <button data-number class="keys">5</button>
+          <button data-number class="keys">6</button>
+          <button data-operator class="keys side1">x</button>
+          <button data-number class="keys side1">7</button>
+          <button data-number class="keys">8</button>
+          <button data-number class="keys">9</button>
+          <button data-operator class="keys side1">/</button>
+          <button id="dot" class="keys side1">.</button>
+          <button data-number class="keys">0</button>
+          <button data-operator class="keys">=</button>
+        </div>
+      </div>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const especialButton = document.getElementById("especialButton");
+        const numbers = document.querySelectorAll("[data-number]");
+        const operators = document.querySelectorAll("[data-operator]");
+        const specialkeys = document.querySelectorAll("[data-special]");
+        const dotbtn = document.getElementById("dot").addEventListener("click", function (p) {
+          if (document.getElementById("current").textContent.at(-1) !== ".") {
+            document.getElementById("current").textContent += ".";
+          }
+        });
+        document.getElementById("current").textContent = 0;
+
+        numbers.forEach((number) => {
+          number.addEventListener("click", () => handleNumberClick(number));
+        });
+        operators.forEach((key) => {
+          key.addEventListener("click", () => handleOperatorClick(key.textContent));
+        });
+        specialkeys.forEach((key) => {
+          key.addEventListener("click", () => handleDeleteClick(key.textContent));
+        });
+      });
+
+      function handleNumberClick(number) {
+        if (document.getElementById("current").textContent == "0" && number.textContent != 0 && number.textContent != ",") {
+          document.getElementById("current").textContent = "";
+        } else if (document.getElementById("current").textContent == 0 && number.textContent == 0) {
+          document.getElementById("current").textContent += number.textContent;
+        } else if (document.getElementById("current").textContent != 0 && number.textContent == 0) {
+          document.getElementById("current").textContent += number.textContent;
+        }
+        if (number.textContent != 0) {
+          document.getElementById("current").textContent += number.textContent;
+        }
+      }
+
+      function handleOperatorClick(key) {
+        if (document.getElementById("previous").innerHTML != "" && document.getElementById("current").innerHTML != 0) {
+          let num1 = document.getElementById("previous").innerHTML;
+          let num2 = document.getElementById("current").innerHTML;
+          let result = num1 + num2;
+          handleDeleteClick("s");
+          document.getElementById("current").innerHTML = parseFloat(eval(result));
+        } else {
+          switch (key) {
+            case "-":
+              if (document.getElementById("current").innerHTML != 0 && document.getElementById("previous").innerHTML == "") {
+                document.getElementById("previous").innerHTML = document.getElementById("current").innerHTML;
+                document.getElementById("previous").innerHTML += " -";
+                document.getElementById("current").innerHTML = 0;
+              }
+              break;
+            case "+":
+              if (document.getElementById("current").innerHTML != 0 && document.getElementById("previous").innerHTML == "") {
+                document.getElementById("previous").innerHTML = document.getElementById("current").innerHTML;
+                document.getElementById("previous").innerHTML += " +";
+                document.getElementById("current").innerHTML = 0;
+              }
+              break;
+            case "x":
+              if (document.getElementById("current").innerHTML != 0 && document.getElementById("previous").innerHTML == "") {
+                document.getElementById("previous").innerHTML = document.getElementById("current").innerHTML;
+                document.getElementById("previous").innerHTML += " *";
+                document.getElementById("current").innerHTML = 0;
+              }
+              break;
+            case "/":
+              if (document.getElementById("current").innerHTML != 0 && document.getElementById("previous").innerHTML == "") {
+                document.getElementById("previous").innerHTML = document.getElementById("current").innerHTML;
+                document.getElementById("previous").innerHTML += " /";
+                document.getElementById("current").innerHTML = 0;
+              }
+              break;
+            case "=":
+              if (document.getElementById("current").innerHTML != 0) {
+                let num1 = document.getElementById("previous").innerHTML;
+                let num2 = document.getElementById("current").innerHTML;
+                let result = num1 + num2;
+                document.getElementById("current").innerHTML = parseFloat(eval(result));
+                handleDeleteClick("s");
+              }
+              break;
+          }
+        }
+      }
+
+      function handleDeleteClick(k) {
+        switch (k) {
+          case "CE":
+            document.getElementById("previous").innerHTML = "";
+            document.getElementById("current").innerHTML = 0;
+
+            break;
+          case "s":
+            document.getElementById("previous").innerHTML = "";
+
+            break;
+
+          case "←":
+            if (document.getElementById("previous").innerHTML !== "") {
+              document.getElementById("current").innerHTML = document.getElementById("previous").innerHTML;
+              document.getElementById("current").innerHTML = document.getElementById("current").innerHTML.slice(0, -1);
+              document.getElementById("previous").innerHTML = "";
+            }
+            break;
+          case "C":
+            let text = document.getElementById("current").textContent.length;
+            document.getElementById("current").textContent;
+            if (text > 1) {
+              document.getElementById("current").textContent = document.getElementById("current").textContent.slice(0, -1);
+            } else if ((text = 1)) {
+              document.getElementById("current").textContent = 0;
+            }
+
+            break;
+        }
+      }
+    </script>
+  </body>
+</html>
